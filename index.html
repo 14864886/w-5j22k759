@@ -2266,7 +2266,9 @@ function stepStory(direction) {
 if (currentScreen === 'start') { if (direction > 0) showScreen('memory-1'); return; }
 const index = STORY_STEPS.indexOf(currentScreen);
 const target = index + direction;
-if (target < 0 || target >= STORY_STEPS.length) return;
+if (index < 0) return;
+if (target < 0) { if (direction < 0) showScreen('start'); return; }
+if (target >= STORY_STEPS.length) return;
 if (direction > 0) {
 const next = $('#storyNext');
 if (next && next.disabled) return;
